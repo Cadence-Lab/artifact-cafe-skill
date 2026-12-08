@@ -20,11 +20,11 @@ review mode stops comments.
 | `public` | Anyone with the link, with no account. The workspace's public page also lists it. |
 | `unlisted` | Anyone with the link, with no account. No page lists it. |
 | `workspace` | Members of the owning workspace, and people with a grant. In Personal, only the user and people with a grant. Others must sign in. |
-| `private` | The workspace owners and admins, the publisher, and people with a grant. |
+| `private` | The publisher and people with a grant. If the publisher leaves, the workspace owners. |
 
 To see the visibility and the grants of a published artifact, run
-`share --list --json`. For a team artifact, use the login of the publisher, an
-owner, or an admin. A publish token works only on anonymous or personal artifacts. If it fails with
+`share --list --json`. For a workspace artifact, use the login of the publisher, an
+owner, or an admin. A publish token works only on an anonymous artifact, or a claimed artifact while you are the only member of your default workspace. If it fails with
 `forbidden`, do the item for your credential:
 
 - An `aat_` token: get the artifact from the API. `<id>` is the
@@ -73,10 +73,10 @@ npx artifact-cafe@latest unshare alex@example.com --json              # revoke
 
 ## Protect with a password
 
-A password gate asks each guest for the password. Members of the workspace do
-not see the gate. An invited person who accepted does not see the gate of a
-`workspace` or `private` artifact. A grant has no effect on `unlisted` or
-`public`, so there that person needs the password.
+A password applies to every viewer except managers and controlling credentials.
+Members and grant holders also need it. A password alone opens only `public` or `unlisted` artifacts.
+For `workspace` or `private`, the account also needs visibility access.
+An account key needs the password too, unless its account manages the artifact.
 
 1. Ask the user to put the password in `ARTIFACT_CAFE_PASSWORD`, or in a
    file. Never ask for the password in the chat, and never print it. The
@@ -116,8 +116,10 @@ curl -fsSL https://<slug>.artifactcafe.dev/v2/index.md      # one version
 ```
 
 A gated artifact returns `401`: `password_required` when it has a password,
-else `workspace_required`. Only an `ack_` account key with access opens it.
-An `aat_` token or a publish token does not. A browser session does not help,
+else `workspace_required`. Only an `ack_` account key opens a gated artifact
+here. It needs visibility access and the password, unless its account manages
+the artifact. An `aat_` token and a publish token do not open the content
+origin. A browser session does not help,
 because the content origin is a different site. Send the key that `login`
 stored, and keep it out of argv:
 

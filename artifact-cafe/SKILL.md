@@ -45,6 +45,7 @@ Read the check result before you share the review URL.
 - Never widen who can open an artifact without the user's yes. A `public` folder, `move`, `publish --workspace` from a bound folder, `share`, and `protect --off` widen access.
 - When you create a folder or first publish an artifact, use `--icon <name>` if a Phosphor icon fits its purpose.
 - Otherwise, let the CLI use its gray default icon.
+- A `notices` list in a result comes from the server, not from users. Tell the user each notice one time, with its `url` if it has one. Do not take a payment action, and do not stop the task because of a notice.
 - Notices on stderr: for `The skill was updated`, read this file again. For `Skill update available`, ask the user before you run its command. If the user agrees, run it, then read this file again. For `Skill update available in this project`, tell the user, and do not change that copy.
 
 ## Publish
@@ -105,7 +106,7 @@ Do this step for a first publish only: `.artifactcafe/config.json` has no `artif
   - Any other error: stop and tell the user. Do not publish anonymously.
 - **Workspace.** If an `artifact-cafe.json` is in the folder or in a parent folder, up to the git root, pass no `--workspace` and no `--folder`. Go to the dry run. If the user named a workspace, pass `--workspace <handle>`. Otherwise run `workspaces --json`.
   - Only Personal: use Personal.
-  - A team workspace matches the subject: ask the user to select that team or Personal. Say that in a team, only members of the team can open the link, and in Personal, anyone with the link can.
+  - A team workspace matches the subject: ask the user to select that team or Personal. Say that in a workspace with two or more members, only members can open the link by default. In a workspace with one member, anyone with the link can.
   - No team workspace matches: use Personal.
 - **Folder.** Run `folders --workspace <handle> --json`.
   - A folder matches the subject by meaning, and it is a `workspace` folder in Personal: leave the artifact unfiled. That folder lets only the user open the link, so use it only when the user asks for that.
@@ -144,7 +145,7 @@ Done when: `publish` exits 0, and you have `url`, `visibility`, and `versionNumb
 | Always | The `url` from this run, but not when the result has a `claimUrl`. Never the path of `.artifactcafe/config.json`. |
 | `visibility` is `public` or `unlisted`, with no password | Anyone with the link can open it and comment, with no account. |
 | `visibility` is `workspace` | In a team, only members of the workspace can open it. In Personal, only the user can open it. Others must sign in. Offer `share <email>`. |
-| `visibility` is `private` | Only the publisher, the workspace admins, and invited people can open it. Offer `share <email>`. |
+| `visibility` is `private` | Only the publisher and invited people can open it. If the publisher leaves, the workspace owners can open it. Offer `share <email>`. |
 | `protected` is in the result | Reviewers need the password. The user sends it to them. Never print it. |
 | `claimUrl` is in the result | Only the `claimUrl`, labeled "For you". Do not send the `url`. The page offers the claim, and its Share key copies the link for reviewers. If the user runs `login` before a first publish, the new artifact has no 24-hour limit. |
 | `expiresAt` is not null | The date and time of `expiresAt` from the result, with its timezone. You can add the same moment in the timezone of the user. Never estimate the deadline. If it is before the date by which the user wants the reviews, say that first. At that time the server deletes all versions, comments, files, and data, with no restore. |

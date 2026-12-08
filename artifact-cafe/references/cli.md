@@ -94,7 +94,7 @@ is. Never print it or save it.
 | Publishes for each account | 60 an hour |
 | Publishes with an `aat_` token, for each workspace | 120 an hour, with each publish in that workspace counted |
 | Publishes with no account key and no `aat_` token, for each IP address | 15 an hour, and 20 a day |
-| Storage of a Personal workspace | 10 GB |
+| Storage of a workspace | 1 GB on Free, 100 GB on Pro |
 | `--title`, `--description`, `--notes` | 200, 300, and 4000 characters |
 | `--icon <name>` | Gray Phosphor icon on the first publish. The default is `file-text`. |
 
@@ -102,8 +102,8 @@ is. Never print it or save it.
   the user the time and stop. Do not retry in a loop.
 - `413 payload_too_large`: a file or the version is too large. Remove files,
   or make them smaller.
-- `413 quota_exceeded` on `publish`: the storage of the Personal workspace is
-  full. Tell the user. The user can delete an artifact.
+- `413 workspace_storage_limit` on `publish`: the storage of the workspace is
+  full. Tell the user. The user can delete an artifact or upgrade to Pro.
 - `403 quota_exceeded` on a data insert: the artifact has its maximum number
   of records. Tell the user. The user can export and clear the records.
 - On `quota_exceeded`, do not delete an artifact or a record without the

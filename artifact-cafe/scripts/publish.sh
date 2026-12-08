@@ -369,7 +369,7 @@ AUTO_DELETE_AT="$(jq -r '.autoDeleteAt // empty' <<<"$result")"
 ACCESS_NOTE=""
 case "$VISIBILITY" in
   workspace) ACCESS_NOTE="Access: workspace members only — anyone else needs \`artifact-cafe share <email>\` to open it." ;;
-  private)   ACCESS_NOTE="Access: private — you, the workspace's admins, and anyone you \`artifact-cafe share\` it with." ;;
+  private)   ACCESS_NOTE="Access: private — you and anyone you \`artifact-cafe share\` it with." ;;
 esac
 
 DESTINATION="anonymous"
