@@ -116,6 +116,6 @@ Done when:
 
 - Each heading matches its row of "Headings".
 - No heading and no first sentence fits a different artifact with no change.
-- For HTML: in step 2 of `SKILL.md`, `check` gives no `stock-phrase` or
+- For HTML: in "Check" of `SKILL.md`, `check` gives no `stock-phrase` or
   `filler` warning in text that you wrote.
 - You have the list of "Facts" for your message to the user.

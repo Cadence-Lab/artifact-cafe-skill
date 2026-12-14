@@ -57,7 +57,7 @@ that the page does not catch is a `script-error`, and it stops `publish`.
 After the publish, run one command to confirm that the data store works:
 
 ```bash
-npx artifact-cafe@latest data ls entries <dir> --json
+npx artifact-cafe@latest data ls entries --dir <dir> --json
 ```
 
 A result with `records` means that it works. If the command fails, tell the
@@ -119,22 +119,22 @@ keeps the records. When the artifact is deleted, its records are deleted.
 ## Owner commands
 
 ```bash
-npx artifact-cafe@latest data ls entries <dir> --json
-npx artifact-cafe@latest data insert entries <dir> --record '{"name":"Ada","message":"hi"}' --json
-npx artifact-cafe@latest data insert entries <dir> --file seed.json --json
-npx artifact-cafe@latest data export <dir> --json
-npx artifact-cafe@latest data clear entries <dir> --yes --json
+npx artifact-cafe@latest data ls entries --dir <dir> --json
+npx artifact-cafe@latest data insert entries --dir <dir> --record '{"name":"Ada","message":"hi"}' --json
+npx artifact-cafe@latest data insert entries --dir <dir> --records @seed.json --json
+npx artifact-cafe@latest data update entries <record-id> --dir <dir> --fields '{"message":"new text"}' --json
+npx artifact-cafe@latest data remove entries <record-id> --dir <dir> --json
+npx artifact-cafe@latest data export entries --format csv --dir <dir> --json
+npx artifact-cafe@latest data clear entries --dir <dir> --yes --json
 ```
 
-- `data` has no `--artifact`. Run it from the published folder, or pass that
-  folder as `<dir>`.
+- Run `data` from the published folder, pass that folder with `--dir`, or pass
+  `--artifact <id>`.
 - It uses the account key, the publish token in the binding, or
   `ARTIFACT_CAFE_TOKEN`, in that order. An `aat_` token for the workspace
   also works.
 - Owner commands pass each access level and ignore the rate limits. They
   still check the fields and the record limit.
-- `--file` takes a JSON array. The CLI sends it in groups of 100 records.
-  Each group is added completely or not at all. If a group fails, the error
-  tells how many records went in before it.
+- `--records` takes a JSON array of up to 100 records. The server inserts the entire batch or rejects it.
 - `data clear` deletes each record of the collection. Run it only when the
   user asks.

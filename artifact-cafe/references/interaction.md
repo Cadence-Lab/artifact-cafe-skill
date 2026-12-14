@@ -46,16 +46,16 @@ Answer the questions in order. The first answer that applies decides.
 
 | Question | Motion |
 |---|---|
-| Does the change come from a load, a scroll or a timer? | None |
-| Does a key or a repeated action start it, as deck keys, filters or tabs? | None |
-| Is it a hover, a press or a color change? | `transition-colors`. It takes `--duration` (150 ms) and `--ease`. |
-| Does an item come in or go out, as a panel or a note? | Opacity, and a scale of 0.97 or 8 to 16 px of travel. 200 ms in, 150 ms out, `--ease`. |
-| Does an item on the screen move or change size, as a bar after a filter? | `transform` only, as `scale-x`. 200 to 300 ms, `ease-in-out`. |
-| Does it show that work waits, as a spinner? | None. Change the label, as "Forms and inputs" says. |
+| Does a key or a repeated action start it, as deck keys, filters or tabs? | Short or none: 150 ms or less, so that it never delays the reader. |
+| Is it a hover, a press or a color change? | A color, shadow or scale change of 150 ms. |
+| Does an item come in or go out, as a panel, a note, or the first screen? | Opacity, with a scale or 8 to 24 px of travel. 200 to 400 ms. Items of a group can come in one after the other. |
+| Does an item on the screen move or change size, as a bar after a filter? | `transform`, as `scale-x`, or a layout animation of `motion`. 200 to 400 ms. |
+| Does it show that work waits? | A skeleton or a spinner, and a label of what occurs, as "Forms and inputs" says. |
 
 - Animate `transform` and `opacity` only. Width, height and margin make the
   page lay out again on each frame.
-- Keep each motion under 300 ms. All content is visible with no motion.
+- All content is visible with no motion. A scroll or a timer does not hide
+  content until the motion ends.
 - The template stops CSS motion for a reader who asks for reduced motion. A
   script does not stop. Before `element.animate()` or a smooth scroll, read
   `matchMedia("(prefers-reduced-motion: reduce)").matches`, and skip the

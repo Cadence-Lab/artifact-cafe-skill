@@ -58,8 +58,9 @@ Pass exactly one of `--folder` and `--unfiled`. With no `--dir` and no
 
 1. Run `workspaces --json`. If it is not clear which workspace to organize,
    ask the user.
-2. Run `list --workspace <handle> --json`. The result has each artifact,
-   with its `folderId`, and the list of folders.
+2. Run `list --workspace <handle> --json`. The result has `artifacts`, each
+   with its `folderId`. Run `folders --workspace <handle> --json` for the
+   folders.
 3. Show the user a plan before you change anything: the folders to make, the
    folder for each artifact, and each change of visibility. Group by subject.
    Leave an artifact that fits no group out of all folders. Do not make a

@@ -1,0 +1,18 @@
+{
+  "collections": {
+    "guests": {
+      "fields": {
+        "name": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "access": {
+        "read": "public",
+        "insert": "public",
+        "update": "owner",
+        "delete": "owner"
+      }
+    }
+  }
+}

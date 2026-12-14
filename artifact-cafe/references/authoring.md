@@ -1,12 +1,23 @@
 # Build an artifact
 
 Read this before you write a new HTML artifact. It says how the template
-works.
+works. For most artifacts, a React app gives a better result: read `apps.md`.
 
 ## Start from the template
 
-Choose the look first, as "Choose a look" in `design.md` says. Then run this
-command. It writes `<dir>/index.html` with the look applied, and it never
+Choose a look from the subject. The look is a start. Change each token and
+add your own CSS to make the direction of `design.md`.
+
+| Look | Fits |
+| --- | --- |
+| `plain` | Product mockups, internal tools, notes |
+| `editorial` | Reports, memos, letters, text that people read at length |
+| `technical` | Dashboards, calculators, specs, status pages, API docs |
+| `poster` | Landing pages, decks, event pages, announcements |
+| `warm` | Invites, personal pages, small shops, menus, community notices |
+
+If you use a design file, use `plain` and set the tokens that the file gives.
+Then run this command. It writes `<dir>/index.html` with the look applied, and it never
 writes over an existing `index.html`:
 
 ```bash
@@ -31,13 +42,41 @@ Then edit the file:
    from any other place. The nav does not have to list each screen. An
    artifact with one screen has one section and no `<nav>`.
 3. Fill each screen with plain HTML. Start each screen with an `<h1>`.
-4. Style with Tailwind classes. Read "Style with Tailwind" below.
+4. Style with Tailwind classes and your own CSS. Read "Style the page" below.
 
 Do not edit the first `<style>` block, the Tailwind `<script>` tag or the
 router script. `check` compares each of them with the template and gives a
 `template-block` error for a change. The first block also holds the marker
 `artifact.cafe base N`. Without the marker, `check` and `publish` do not
 know the file as template content, and the check gate turns off.
+
+`template` writes a look comment first in the last `<style>` block. Replace
+`<write the source of the accent here>` in it with the source of your accent.
+Set the accent in a `:root` block after it, as
+`--accent: light-dark(oklch(L C H), oklch(L C H));`.
+
+### A deck in HTML
+
+One slide is one `data-screen` section. Name its `id` for its content, such
+as `slide-churn`. Remove the `<nav>`. Write `<body data-deck>`: the arrow keys
+then change the slide, and the template sets the height and the rows of each
+slide. A slide section has one `div` with the claim and the evidence, then
+one `footer` with the Back link, the Next link and the speaker notes:
+
+```html
+<section id="slide-churn" data-screen>
+  <div>
+    <h1>Churn fell by half after the price change</h1>
+    <p class="display">2.1%</p>
+    <small>Monthly churn in April 2026, from 4.2% in February</small>
+  </div>
+  <footer>
+    <a class="button" href="#/slide-intro">Back</a>
+    <a class="button primary" href="#/slide-plan">Next</a>
+    <details><summary>Speaker notes</summary><p>…</p></details>
+  </footer>
+</section>
+```
 
 ## Rules for every artifact
 
@@ -90,24 +129,24 @@ These hold with or without the template.
    A document with screens and an `id` on each part does not need this.
 5. **No server.** The host returns files only. A form cannot POST, and a
    library that needs HTML from a server (htmx) does not work. For data that
-   visitors share, use Artifact Data, as step 1 of `SKILL.md` says.
+   visitors share, use Artifact Data, as "Files" in `SKILL.md` says.
 6. **Microphone.** The review page blocks the microphone. If the page needs
    it, add `<meta name="artifact-cafe:permissions" content="microphone">` to
    the `<head>`. The review page then asks the reader, and after Allow,
    `getUserMedia` works. Allow loads the page again, so keep no state that
    the reader needs before that. Start the microphone from a click in the page.
 
-## Style with Tailwind
+## Style the page
 
 Tailwind CSS 4.3.5 runs in the page. Each Tailwind class works, with variants
 (`md:`, `hover:`) and fractions (`w-62/100`). A class that a script adds also
 works. There is no build step.
 
-- Use Tailwind classes only. Do not write CSS rules or `style` attributes.
-  The one exception is the last `<style>` block: it is for the look, token
-  values and `@font-face`.
-- The template styles plain elements already. Add a class only to change
-  something.
+- Write your own CSS rules in the last `<style>` block or in a new `<style>`
+  block after it: components, gradients, shadows, keyframes, and
+  `@font-face`. Your rules come after the base, so they win.
+- The template styles plain elements already. Change any of it with a class
+  or a rule.
 
 | You write                                        | You get                                |
 | ------------------------------------------------ | -------------------------------------- |
@@ -131,8 +170,8 @@ works. There is no build step.
 
 For a table, use [Tables](design.md#tables).
 
-`stat`, `badge`, `button`, `primary`, `display` and `lead` are the only
-classes that are not Tailwind. For all other styling, use Tailwind:
+The template gives the classes `stat`, `badge`, `button`, `primary`,
+`display` and `lead`. Some useful Tailwind patterns:
 
 - A line of buttons or badges: `<div class="flex flex-wrap items-center gap-3">`.
 - A number column: `<td class="text-end">`. It takes `--font-figures`. Put
@@ -173,7 +212,7 @@ last `<style>` block. Each color token is also a Tailwind color without the
 | `--font-ui` | Labels, controls, tables, and the nav |
 | `--font-figures` | Numbers in `td.text-end` |
 | `--mono` | Code |
-| `--heading-weight` | 400 or 500 |
+| `--heading-weight` | Weight of headings |
 | `--heading-variation` | Variable-font axes of headings, as `"wdth" 68` |
 | `--tracking` | Letter spacing of `h1` and `.display` |
 | `--size-display`, `--size-h1`, `--size-h2`, `--size-h3`, `--size-lead`, `--size-text` | Type sizes |
@@ -200,7 +239,7 @@ a different face, as a brand font.
 
 - A Google font: change the family in the fonts `<link>`, then set the font
   tokens: `:root { --font-heading: "Family Name", Georgia, serif; }`. Load the
-  weights 400 and 500 only. If the font does not load, `check` gives a
+  weights that the page uses. If the font does not load, `check` gives a
   `Did not load` note.
 - A font file from the user: put the `.woff2` file next to `index.html`, add
   `@font-face { font-family: "Brand"; src: url("brand.woff2") format("woff2"); font-display: swap; }`

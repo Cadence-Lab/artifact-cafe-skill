@@ -25,9 +25,10 @@ its options.
    `<style>` block. Above it, write the look comment of `design.md`:
    `/* Look: <name>. Accent: <source>. */`.
 
-## Credentials and step 3
+## Credentials and the destination
 
-Do not do step 3 of `SKILL.md`: no command can read the login without Node.
+Do not choose the destination as "Destination" in `SKILL.md` says: no command
+can read the login without Node.
 `publish.sh` selects the credential. It takes no secret as a flag, and it
 uses the first one of this list:
 

@@ -18,7 +18,7 @@ Get the inputs:
 - **The current design.** If it is in source code, take a screenshot of the
   live page and build it again in HTML. Tell the user where your copy is
   different.
-- **A published artifact.** Get its `id` from `list --json`. Run
+- **A published artifact.** Get its `artifactId` from `list --json`. Run
   `pull <empty-dir> --artifact <id> --json`. Then delete `.artifactcafe/` in
   that folder, because a publish from it makes a new version of that artifact.
 - **A source of text, as a deck or a brief.** Use its words. Do not put
@@ -57,8 +57,8 @@ of the product.
 
 ## 3. Build the page
 
-Make the page from the template, as step 1 of `SKILL.md` says. The page has
-one screen, in this order:
+Make the page as static HTML from the template, as `references/authoring.md`
+says. The page has one screen, in this order:
 
 1. The `h1` names the piece.
 2. The picker.
@@ -136,8 +136,9 @@ Keep each option in the DOM:
 
 ## 4. Check
 
-Do step 2 of `SKILL.md`. `check` shows only the default options. Then open the
-page in your browser at 1280 px and 390 px. For each option, make sure that:
+Check the page, as "Check" in `SKILL.md` says. `check` shows only the
+default options. Then open the page in your browser at 1280 px and 390 px.
+For each option, make sure that:
 
 - one option of each axis shows, and the badge shows its code.
 - the page is not wider than the window. Also measure with menus, panels and
@@ -151,14 +152,15 @@ take a screenshot of the default selection and of one more selection.
 
 ## 5. Publish
 
-Publish the picker as a new artifact with steps 3 to 5 of `SKILL.md`. Never
-publish it as a version of the real artifact. If the piece comes from a
-published artifact, use the workspace and the folder of that artifact. In
-`--notes`, write one bullet for each axis, with its codes and names.
+Publish the picker as a new artifact, as "Destination", "Run publish", and
+"Tell the user" in `SKILL.md` say. Never publish it as a version of the real
+artifact. If the piece comes from a published artifact, use the workspace and
+the folder of that artifact. In `--notes`, write one bullet for each axis,
+with its codes and names.
 
 ## 6. Tell the user, and stop
 
-Add these lines to the message of step 5 of `SKILL.md`:
+Add these lines to the message of "Tell the user" in `SKILL.md`:
 
 - One line for each option: its code, its name, its direction, and its cost.
   Write the true cost, as "it uses more height".
@@ -173,8 +175,8 @@ Then stop. The user selects.
 
 ## 7. Next rounds
 
-Read the comments, as step 7 of `SKILL.md` says. Then do the first row that
-applies:
+Read the comments, as "Read the comments" in `revise.md` says. Then do the
+first row that applies:
 
 | The user | Do |
 |---|---|
@@ -185,11 +187,12 @@ applies:
 
 - Give the options new codes for the round. Keep the `id` and the
   `data-ac-part` of each option that stays.
-- A removed option makes a `loses its part` warning in step 9 of `SKILL.md`.
+- A removed option makes a `loses its part` warning when you publish the next
+  version.
   Expect that warning, and do not put the option back.
 - A comment on a shared part, as a heading that each option uses, applies to
   each option.
 - Before a version that changes the markup, answer each open thread.
 - If a comment tells you not to change a part, keep that part. Compare its
   computed styles before and after the version.
-- Reply to each thread, as step 10 of `SKILL.md` says.
+- Reply to each thread, as "Close each thread" in `revise.md` says.

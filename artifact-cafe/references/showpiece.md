@@ -1,24 +1,19 @@
 # Showpiece
 
-Read this when the artifact is a showpiece, as step 1 of `SKILL.md` says.
+Read this when the artifact is a showpiece, as "Files" in `SKILL.md` says.
 It adds to `design.md`. Read that file too.
 
-## One concept, one move
+## One concept
 
-Before you write HTML, select one concept from the subject and the one big
-move that shows it. Write the move as the third part of the look comment:
-
-```css
-/* Look: poster. Accent: Prussian blue, the pigment of the show. Move: a field of the pigment with the title at display size. */
-```
-
-Select one move:
+Before you build, select one concept from the subject and the moves that
+show it. A showpiece earns a bold first screen. Some moves that work:
 
 - A block of color from the subject, with the title on it.
-- One `.display` line: the claim, the name, or the date.
-- A ruled panel of real numbers at display size.
+- The claim, the name, or the date as type at display size.
+- A panel of real numbers at display size.
 - A timeline of the real dates.
 - A pattern from the subject, in inline SVG.
+- An entrance that brings the first screen in, in order.
 
 ## In place of a hero picture
 
@@ -48,8 +43,8 @@ To draw a pattern:
   or the fact that decides, and one primary action.
 - The first screen also shows the thing in use, built in HTML from sample
   details: an order, a booking, an account screen.
-- If the move is a block of color, it holds the title block and one piece of
-  evidence, side by side at 1280 px. No half of the block is empty.
+- If a block of color holds the title, it also holds one piece of evidence,
+  side by side at 1280 px. No half of the block is empty.
 - Next come the proof, how it works, the price and the details. The proof is
   real numbers, a real screenshot or a demo. Do not show three steps in
   three equal columns.
@@ -82,8 +77,7 @@ To draw a pattern:
 - Show the work first, at a large size. One line says who and what.
 
 Do not make the default first screen: a centered hero with a pill badge, a
-slogan and two buttons. Then look for each tell in "Tells" of `design.md`
-before you build.
+slogan and two buttons.
 
 ## Words that persuade
 
@@ -93,16 +87,11 @@ before you build.
 - At 390 px, the `h1`, the price or the date, and the action are in the first
   image.
 
-## Second round
+## Finish
 
-A showpiece gets two rounds of corrections. After the first round of
-"Check the design" in `design.md`:
+A showpiece meets each item of "Check the design" in `design.md`. Its first
+screen also has a concept from this subject. If a different subject can use
+the first screen with no change, change the first screen.
 
-1. Read the `Move:` part of the look comment. If a different subject can use
-   the move with no change, change it to a move from this subject. Change
-   the move only.
-2. Look at the changed screens again for the items of "Check the design".
-   To see one screen, use `check --screen`, as step 2 of `SKILL.md` says.
-
-Then run the full check of step 2 of `SKILL.md`, and publish. Do not start a
-third round.
+To see one changed screen, use `check --screen`. Then run the full check, as
+"Check" in `SKILL.md` says, and publish.

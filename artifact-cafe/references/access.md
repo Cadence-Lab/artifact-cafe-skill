@@ -36,18 +36,18 @@ owner, or an admin. A publish token works only on an anonymous artifact, or a cl
     https://artifact.cafe/api/v1/artifacts/<id> | jq -r .visibility
   ```
 
-- A login: find the `id` in `workspaces[].artifacts` of `list --json`, and
-  read its `visibility`.
+- A login: find the artifact in `artifacts` of `list --json`, by its
+  `artifactId` or `slug`, and read its `visibility`. Run
+  `list --workspace <handle> --json` for one workspace.
 
 If you cannot get the visibility, tell the user that you cannot read it.
 
 No command lists the members of a workspace. The user sees them on the
 members page of the dashboard.
 
-The CLI cannot set a visibility: no command has a `--visibility` flag. The
-user changes it in the share menu of the dashboard. A `move` into a folder
-also applies the visibility of the folder. If the user wants a gated artifact
-open to everyone, send the user to the dashboard.
+To change the visibility, run `visibility <public|unlisted|workspace|private> --json`.
+Ask the user before you widen it. A `move` into a folder also applies the
+visibility of the folder.
 
 ## Share with one person
 
@@ -131,3 +131,7 @@ curl -fsSL -H @<(jq -r '"Authorization: Bearer " + .keys["https://artifact.cafe"
 The account must be a member of the owning workspace, or have a grant. If you
 get `workspace_required` while the user is signed in on the website, the
 request had no key. It does not mean that the account has no access.
+
+A blocked version returns `410 version_blocked`, and nobody can open it. Do not
+retry. Tell the user that artifact.cafe blocked the version, and give them the
+`docsUrl`. The other versions still open.

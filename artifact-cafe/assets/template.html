@@ -196,7 +196,7 @@
     </style>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5/dist/index.global.js" integrity="sha384-t+qLIxS5zM/KF99/doWY+dxTsavdvgayaZt8A9ntLsUjEkiXzYl5M3Ij8zVFPL9j" crossorigin="anonymous"></script>
     <style type="text/tailwindcss">
-      /* Tailwind 4. Style with Tailwind classes only. The tokens are colors: bg-surface, text-muted, border-line, bg-accent, bg-field. */
+      /* Tailwind 4. Style with Tailwind classes and your own CSS. The tokens are colors: bg-surface, text-muted, border-line, bg-accent, bg-field. */
       @theme inline {
         --font-sans: var(--font);
         --font-heading: var(--font-heading);
@@ -226,7 +226,7 @@
       }
       @custom-variant dark (&:where(.dark, .dark *));
 
-      /* A look sets token values in :root only. Set --accent for this artifact in :root here. @font-face also goes here. Use classes for all other styling. */
+      /* A look sets token values in :root. Set --accent for this artifact in :root here. Add @font-face and your own CSS rules here too. */
     </style>
   </head>
   <body>

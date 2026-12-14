@@ -136,6 +136,7 @@ mime_for() {
     mp4)       echo "video/mp4" ;;
     webm)      echo "video/webm" ;;
     mp3)       echo "audio/mpeg" ;;
+    ogg)       echo "audio/ogg" ;;
     wav)       echo "audio/wav" ;;
     wasm)      echo "application/wasm" ;;
     *)         echo "application/octet-stream" ;;

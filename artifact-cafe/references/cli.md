@@ -5,14 +5,19 @@ Read this when you need the folder argument of a command, a `template` or
 
 ## Commands and their folder
 
-- These commands take the folder as an argument: `template`, `publish`,
-  `check`, `pull`, `link`, `comments`, `listen`, `comment`, `edit-file`, `expiration`,
-  `protect`, and `data`.
+- These commands take the folder as an argument or as `--dir <dir>`:
+  `template`, `publish`, `check`, `pull`, `link`, `comments`, `listen`,
+  `comment`, `edit-file`, `expiration`, `protect`, `info`, `move`, and
+  `draft write`.
 - These commands take `--dir <dir>`, or you run them in the folder: `reply`,
-  `resolve`, `reopen`, `ack`, `edit`, `delete`, `review`, `share`, `unshare`,
-  and `move`. A bare word after `share` is an email address, and after
+  `resolve`, `reopen`, `ack`, `edit`, `delete`, `review`, `visibility`,
+  `status`, `share`, `unshare`, `data ls`, `data insert`, `data export`,
+  `data clear`, and `draft publish`. A bare word after `share` is an email address, and after
   `reply` it is a thread id.
+- Each command fails on a flag that it does not have.
 - `guide <name>` prints `references/<name>.md` of the skill.
+- `info` prints the versions, sharing, and expiration of the artifact.
+- `feedback <message>` sends a report to the artifact.cafe team.
 - `install --json` copies the skill for each agent on the machine.
 
 ## `template` and `check`
@@ -24,7 +29,7 @@ Read this when you need the folder argument of a command, a `template` or
 - If `<dir>/index.html` exists, `template` gives `file_exists` and writes
   nothing. An unknown look gives `unknown_look`.
 - `template --looks --json` lists each look with its `fits` line.
-- Each `check` finding has `rule`, `level`, `message`, and `fix`. Step 2 of
+- Each `check` finding has `rule`, `level`, `message`, and `fix`. "Check" in
   `SKILL.md` says what to do for each level.
 - `blocked-dialog`: the page calls `alert`, `confirm`, `prompt`, or `print`.
   The review frame blocks these calls, so they do nothing. Use a `<dialog>`.
@@ -50,10 +55,9 @@ Read this when you need the folder argument of a command, a `template` or
 - With `--api-key-stdin`, `comment`, `reply`, and `edit` need `--body`,
   because stdin cannot also carry the text. `edit-file --edits -` does not
   work with `--api-key-stdin`.
-- `protect --off` ignores `ARTIFACT_CAFE_PASSWORD`. With `--password-stdin`, it
-  gives an error.
-- `--api-key <value>` and `--password <value>` put the secret in argv. They
-  still work, with a warning on stderr. Never use them.
+- `protect --off` removes the password and ignores `ARTIFACT_CAFE_PASSWORD`.
+- Never put a secret in argv. Most commands reject `--api-key <value>` and
+  `--password <value>`.
 - To log in with no browser, run `login --api-key-stdin --json < <file>` with
   an `ack_` key.
 
