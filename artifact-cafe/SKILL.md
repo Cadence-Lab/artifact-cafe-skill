@@ -57,8 +57,8 @@ The result is a review link to a page that works and looks finished. Only the au
 
 ### Files
 
-- If you write the artifact, make a React app from the components of the toolchain. Write static HTML only when the user asks for one file or plain HTML, or for a short note that has no interaction.
-- For a React app, the app guide gives the files, the packages, and the publish command. The other sections apply to it too.
+- If you write the artifact, make an app from the components of the toolchain. Write static HTML only when the user asks for one file or plain HTML, or for a short note that has no interaction.
+- For an app, the app guide gives the files, the packages, and the publish command. The other sections apply to it too.
 - The user has HTML: publish only the page and the files that it loads. If its folder holds other files, copy the page and those files to a new folder. Never move or delete the user's files. Do not remove its scripts: the review page runs it in a sandbox on its own origin.
 - The user wants one Markdown or CSV file published as it is: publish a folder with only that file. The server makes a viewer page for it.
 - The artifact is on artifact.cafe but not on disk: run `pull <empty-dir> --artifact <id> --json`.
@@ -67,7 +67,7 @@ The result is a review link to a page that works and looks finished. Only the au
 
 | If the artifact | Read |
 |---|---|
-| Is a new React app | `references/apps.md` and `references/design.md` |
+| Is a new app | `references/apps.md` and `references/design.md` |
 | Is new HTML | `references/authoring.md` and `references/design.md` |
 | Has text that you write, in HTML or Markdown | `references/writing.md` |
 | Has a form, an input, a dialog, motion, or a script that you write | `references/interaction.md` |
@@ -77,7 +77,7 @@ The result is a review link to a page that works and looks finished. Only the au
 
 A showpiece persuades, attracts, or represents the user in public: a landing page, an invite or event page, a pitch, an announcement, or a portfolio. A request for high design quality also makes a showpiece, as "make it good", "beautiful", or "impressive".
 
-Done when: a React app has `App.tsx` at the folder root or in `src/`. Static files have `index.html` or one HTML file at the folder root, or only one Markdown or CSV file. Or you pass `--entry <file>`. In new static HTML, each screen is a `<section id="…" data-screen>` that starts with an `<h1>`. Each card, section, form field, main button, table row, and chart bar has an `id`.
+Done when: an app has `App.tsx` at the folder root or in `src/`. Static files have `index.html` or one HTML file at the folder root, or only one Markdown or CSV file. Or you pass `--entry <file>`. In new static HTML, each screen is a `<section id="…" data-screen>` that starts with an `<h1>`. Each card, section, form field, main button, table row, and chart bar has an `id`.
 
 ### Check
 

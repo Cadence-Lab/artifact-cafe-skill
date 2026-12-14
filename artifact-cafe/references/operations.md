@@ -4,7 +4,7 @@ Use the MCP tool name in a chat. Use the CLI command in a shell.
 
 ## `get_guide`
 
-Returns an agent skill guide or the HTML template. For a React app, request the apps guide.
+Returns an agent skill guide or the HTML template. For an app, request the apps guide.
 
 Commands: `artifact-cafe guide`.
 
@@ -76,7 +76,7 @@ MCP fields: `action`, `all`, `artifactId`, `data`, `direction`, `draftId`, `full
 
 ## `write_draft`
 
-Write small React app files or exact edits. Use baseRevision for retries. Set check to build the revision and inspect its findings and images.
+Write small app files or exact edits. Use baseRevision for retries. Set check to build the revision and inspect its findings and images.
 
 Commands: `artifact-cafe draft write`.
 

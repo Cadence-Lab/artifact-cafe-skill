@@ -1,11 +1,11 @@
 ## Choose the artifact format
 
-Make a React app for each artifact that you write: a dashboard, a prototype, a report, a deck, a form, or a page.
+Make an app for each artifact that you write: a dashboard, a prototype, a report, a deck, a form, or a page.
 Write static HTML only when the user asks for one file or plain HTML, or for a short note that has no interaction.
 If you have a project that uses a different build tool, publish its static output.
 Read `design.md` before you write components.
 
-Publish React source with `npx artifact-cafe@latest publish . --app --json`.
+Publish app source with `npx artifact-cafe@latest publish . --app --json`.
 The server builds the source into static files.
 The build checks TypeScript types and runs React and accessibility lint.
 Source check findings are warnings, so a preview can still open.
@@ -295,7 +295,7 @@ The source check did not finish. You can still publish. Run your project's type 
 
 ## javascript-source
 
-Rename the file to `.ts` or `.tsx`. A React app uses TypeScript only.
+Rename the file to `.ts` or `.tsx`. An app uses TypeScript only.
 The build refuses a JavaScript file only when the app imports it. A tool configuration file that no import reaches, such as `eslint.config.js`, does not fail the build.
 
 ## entry-missing

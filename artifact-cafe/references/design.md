@@ -1,6 +1,6 @@
 # Design an artifact
 
-Read this before you write a new artifact, as a React app or as HTML. A
+Read this before you write a new artifact, as an app or as HTML. A
 revision keeps the look of the artifact.
 
 In ChatGPT, send a chat file to `write_draft` with `attachment` and `attachmentPath`.
@@ -51,7 +51,7 @@ artifact.
 
 ## Make it beautiful
 
-- **Components.** In a React app, build from the components, as "Components
+- **Components.** In an app, build from the components, as "Components
   and looks" in `apps.md` says. They give real states, focus, and keyboard
   support.
 - **Type.** Pair a display face with a reading face. Make a clear scale, with
@@ -64,7 +64,7 @@ artifact.
 - **Depth.** Use surfaces, borders, shadows, and blur to separate the layers
   of the page. A layer that the reader acts on comes forward.
 - **Motion.** Use motion for an entrance, a change of state, and feedback. In
-  a React app, use `motion`. Animate `transform` and `opacity`. Read
+  an app, use `motion`. Animate `transform` and `opacity`. Read
   `interaction.md` before you add motion.
 - **Imagery.** Use real data, the user's photographs or screenshots, icons
   from one set, and SVG shapes or patterns from the subject.
@@ -125,7 +125,7 @@ Use prose for a cause, an interpretation or a recommendation.
   extreme points of a line.
 - No two labels overlap. A chart has a text summary or a table of its data.
 - Label each series in text, at the end of its line or in a legend.
-- In a React app, use the `Chart` component with `recharts`. In HTML, draw
+- In an app, use the `Chart` component with `recharts`. In HTML, draw
   bars as HTML rows and a line as inline SVG.
 - In HTML, if a script draws the chart again, give each bar, point, or box a
   `data-ac-part`, as rule 4 of `authoring.md` says.

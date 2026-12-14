@@ -1,7 +1,7 @@
 # Build an artifact
 
 Read this before you write a new HTML artifact. It says how the template
-works. For most artifacts, a React app gives a better result: read `apps.md`.
+works. For most artifacts, an app gives a better result: read `apps.md`.
 
 ## Start from the template
 
