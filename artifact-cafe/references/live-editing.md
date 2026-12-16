@@ -98,6 +98,8 @@ Obey these rules:
 - Use `join --replace` only if the user asks you to replace the connected agent.
 - Run `join`, `reply`, `change save`, and `change pull` in one folder. Its
   config keeps the connection of the agent.
+- On `connection_missing`, retry in the folder where you ran `join`.
+  Or run `join` in this folder.
 - On `connection_replaced` or `agent_stopped`, stop and tell the user.
 
 `change save` sends the whole folder as a new revision of your change. The

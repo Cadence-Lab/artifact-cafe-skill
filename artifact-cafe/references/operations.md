@@ -217,3 +217,11 @@ Emails the team about a missing function, an error, or an incorrect result. Retu
 Commands: `artifact-cafe feedback`.
 
 MCP fields: `message`.
+
+## `submit_arcade_listing`
+
+Requests an Arcade listing for the current version of a public game without a password. An editor reviews the request before players can find the game. Set playtest to get a private test link instead. Use it only after the creator approves the listing. Send it to the Cafe API with the account API key of the manager. An MCP call gets 403.
+
+Commands: none. Send `POST /api/v1/operations/arcade.submit` to the Cafe API.
+
+MCP fields: `artifactId`, `controls`, `creator`, `description`, `genre`, `inputs`, `permission`, `players`, `playtest`, `title`.

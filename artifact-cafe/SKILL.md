@@ -23,7 +23,7 @@ compatibility: >
 
 # artifact.cafe
 
-**Skill version: 0.18.0**
+**Skill version: 0.18.1**
 
 Paths here are relative to the folder of this `SKILL.md`. Without that folder, `guide <name>` prints `references/<name>.md`. Without Node too, ask the user to run `curl -fsSL https://artifact.cafe/install.sh | bash`.
 
